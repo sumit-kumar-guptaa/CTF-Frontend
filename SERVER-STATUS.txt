@@ -1,0 +1,61 @@
+╔════════════════════════════════════════════════════════════════╗
+║          CTF FRONTEND - SERVER STATUS REPORT                  ║
+╚════════════════════════════════════════════════════════════════╝
+
+✅ SERVER STATUS: RUNNING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Process:        node (PID: 15640)
+  Started:        11/12/2025 7:39:59 PM
+  Port:           3000
+  Listening on:   0.0.0.0:3000 (all interfaces)
+  Status:         ✅ ACTIVE
+
+✅ FIREWALL STATUS: CONFIGURED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Rule Name:      React Dev Server
+  Enabled:        Yes
+  Direction:      Inbound
+  Protocol:       TCP
+  Port:           3000
+  Action:         Allow
+  Profiles:       Domain, Private, Public
+  Status:         ✅ ACTIVE
+
+✅ NETWORK CONFIGURATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Wi-Fi IP:       10.77.154.228  ⭐ USE THIS
+  VMnet1:         192.168.144.1  (Virtual Adapter)
+  VMnet8:         192.168.88.1   (Virtual Adapter)
+
+✅ PORT LISTENING TEST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Local Test:     ✅ SUCCESS (Port 3000 is accessible)
+
+╔════════════════════════════════════════════════════════════════╗
+║                    ACCESS INSTRUCTIONS                         ║
+╚════════════════════════════════════════════════════════════════╝
+
+📱 FROM YOUR COMPUTER:
+   http://localhost:3000
+
+🌐 FROM OTHER DEVICES ON THE SAME NETWORK:
+   http://10.77.154.228:3000  ⭐⭐⭐ USE THIS URL ⭐⭐⭐
+
+⚠️  IMPORTANT: Make sure the other device is connected to the 
+    SAME Wi-Fi network as your computer!
+
+╔════════════════════════════════════════════════════════════════╗
+║                         SUMMARY                                ║
+╚════════════════════════════════════════════════════════════════╝
+
+✅ Server is running
+✅ Firewall is configured correctly
+✅ Port 3000 is listening on all interfaces
+✅ Local connectivity test passed
+
+🎉 YOUR APP IS READY AND ACCESSIBLE FROM THE NETWORK!
+
+Share this URL with others on your network:
+👉 http://10.77.154.228:3000
+
+Generated: November 12, 2025

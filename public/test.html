@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Test - CTF Frontend</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0a0a0a;
+            color: #00ff41;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 { color: #00ff41; text-shadow: 0 0 10px #00ff41; }
+        .test-box {
+            background: rgba(0, 255, 65, 0.1);
+            border: 2px solid #00ff41;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .success { color: #00ff41; }
+        .error { color: #ff0040; }
+        .info { color: #00d4ff; }
+        button {
+            background: #00ff41;
+            color: #0a0a0a;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-family: 'Courier New', monospace;
+            cursor: pointer;
+            margin: 10px 5px;
+            border-radius: 3px;
+        }
+        button:hover { background: #00d4ff; }
+        #output { white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>🌐 CTF Frontend - Network Connectivity Test</h1>
+    
+    <div class="test-box">
+        <h2>Current Connection Info</h2>
+        <div id="connection-info"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>Test Connection to Server</h2>
+        <button onclick="testConnection()">Test Connection</button>
+        <button onclick="testFetch()">Test Fetch API</button>
+        <button onclick="testWebSocket()">Test WebSocket</button>
+        <div id="output"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>📋 Instructions for Other Devices</h2>
+        <p class="info">1. Connect to the same Wi-Fi network</p>
+        <p class="info">2. Open this URL on the other device:</p>
+        <p class="success" style="font-size: 20px; font-weight: bold;">
+            http://10.77.154.228:3000
+        </p>
+        <p class="info">3. You should see the CTF Frontend terminal</p>
+    </div>
+
+    <div class="test-box">
+        <h2>🔧 Troubleshooting</h2>
+        <p>If you can't connect from another device:</p>
+        <ul>
+            <li>Make sure both devices are on the SAME Wi-Fi network</li>
+            <li>Check if Windows Firewall allows port 3000</li>
+            <li>Try temporarily disabling antivirus</li>
+            <li>Check if your router has AP isolation enabled (disable it)</li>
+            <li>Make sure the React server is running (npm start)</li>
+        </ul>
+    </div>
+
+    <script>
+        // Display connection info
+        function displayConnectionInfo() {
+            const info = document.getElementById('connection-info');
+            info.innerHTML = `
+                <p class="success">✅ Protocol: ${window.location.protocol}</p>
+                <p class="success">✅ Hostname: ${window.location.hostname}</p>
+                <p class="success">✅ Port: ${window.location.port}</p>
+                <p class="success">✅ Full URL: ${window.location.href}</p>
+                <p class="info">📱 User Agent: ${navigator.userAgent}</p>
+                <p class="info">🌐 Platform: ${navigator.platform}</p>
+            `;
+        }
+
+        function testConnection() {
+            const output = document.getElementById('output');
+            output.innerHTML = '<p class="info">🔄 Testing connection...</p>';
+            
+            fetch(window.location.origin + '/')
+                .then(response => {
+                    output.innerHTML = `<p class="success">✅ SUCCESS! Server is reachable</p>
+                                       <p class="info">Status: ${response.status} ${response.statusText}</p>`;
+                })
+                .catch(error => {
+                    output.innerHTML = `<p class="error">❌ ERROR: Cannot reach server</p>
+                                       <p class="error">${error.message}</p>`;
+                });
+        }
+
+        function testFetch() {
+            const output = document.getElementById('output');
+            output.innerHTML = '<p class="info">🔄 Testing Fetch API...</p>';
+            
+            fetch(window.location.origin + '/static/js/bundle.js')
+                .then(response => {
+                    if (response.ok) {
+                        output.innerHTML = '<p class="success">✅ Fetch API works! React bundle loaded</p>';
+                    } else {
+                        output.innerHTML = `<p class="error">⚠️ Response: ${response.status}</p>`;
+                    }
+                })
+                .catch(error => {
+                    output.innerHTML = `<p class="error">❌ Fetch failed: ${error.message}</p>`;
+                });
+        }
+
+        function testWebSocket() {
+            const output = document.getElementById('output');
+            output.innerHTML = '<p class="info">🔄 Testing WebSocket connection...</p>';
+            
+            try {
+                const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+                const ws = new WebSocket(`${protocol}//${window.location.host}/ws`);
+                
+                ws.onopen = () => {
+                    output.innerHTML = '<p class="success">✅ WebSocket connection opened</p>';
+                    ws.close();
+                };
+                
+                ws.onerror = (error) => {
+                    output.innerHTML = '<p class="info">ℹ️ WebSocket not available (this is normal for static servers)</p>';
+                };
+            } catch (error) {
+                output.innerHTML = `<p class="info">ℹ️ WebSocket test: ${error.message}</p>`;
+            }
+        }
+
+        // Run on page load
+        displayConnectionInfo();
+    </script>
+</body>
+</html>
